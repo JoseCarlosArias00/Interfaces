@@ -10,13 +10,19 @@ type bot interface {
 
 type englishBot struct{}
 type spanishBot struct{}
+type hindiBot struct{}
+type filipinBot struct{}
 
 func main() {
 	eb := englishBot{}
 	sb := spanishBot{}
+	hi := hindiBot{}
+	fi := filipinBot{}
 
 	printGreeting(eb)
 	printGreeting(sb)
+	printGreeting(hi)
+	printGreeting(fi)
 }
 
 func printGreeting(b bot) {
@@ -32,4 +38,12 @@ func (englishBot) getGreeting() string {
 }
 func (spanishBot) getGreeting() string {
 	return "Hola!"
+}
+
+func (hindiBot) getGreeting() string {
+	return "Namaste!"
+}
+
+func (filipinBot) getGreeting() string {
+	return "Kumusta!"
 }
